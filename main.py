@@ -18,8 +18,11 @@ DESTINATION = "/output/entry.png"
 
 
 def main() -> None:
+    if not os.path.isfile(SOURCE):
+        raise SystemExit(f"entry picture missing: {SOURCE}")
     os.makedirs(os.path.dirname(DESTINATION), exist_ok=True)
     shutil.copyfile(SOURCE, DESTINATION)
+    print(f"wrote {DESTINATION} ({os.path.getsize(DESTINATION)} bytes)")
 
 
 if __name__ == "__main__":
